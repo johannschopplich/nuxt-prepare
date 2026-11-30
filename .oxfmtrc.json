@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    // Oxfmt joins an `if` with its body, which breaks the VitePress `// [!code ++]` diff
+    "/docs/guide/migration.md"
+  ]
+}

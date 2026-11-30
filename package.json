@@ -50,6 +50,8 @@
     "docs:preview": "pnpm --filter docs run preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prepack": "nuxt-module-build build",
     "release": "bumpp",
     "test": "vitest",
@@ -70,6 +72,7 @@
     "bumpp": "^12.3.0",
     "eslint": "^10.14.0",
     "nuxt": "^4.6.4",
+    "oxfmt": "^0.80.0",
     "typescript": "^6.0.3",
     "unbuild": "^3.6.1",
     "vitest": "^5.1.0"
