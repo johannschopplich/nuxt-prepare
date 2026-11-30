@@ -12,8 +12,7 @@ import { defineNuxtPrepareHandler } from 'nuxt-prepare/config'
 
 export default defineNuxtPrepareHandler(async () => {
   // Fetch API configuration from a remote source
-  const apiConfig = await fetch('https://config.example.com/api')
-    .then(res => res.json())
+  const apiConfig = await fetch('https://config.example.com/api').then((res) => res.json())
 
   return {
     runtimeConfig: {
@@ -23,9 +22,9 @@ export default defineNuxtPrepareHandler(async () => {
       public: {
         // Public config (available everywhere)
         apiUrl: apiConfig.url,
-        apiVersion: apiConfig.version
-      }
-    }
+        apiVersion: apiConfig.version,
+      },
+    },
   }
 })
 ```
@@ -43,17 +42,16 @@ import { defineNuxtPrepareHandler } from 'nuxt-prepare/config'
 
 export default defineNuxtPrepareHandler(async () => {
   // Fetch feature flags from a CMS or feature flag service
-  const features = await fetch('https://api.example.com/features')
-    .then(res => res.json())
+  const features = await fetch('https://api.example.com/features').then((res) => res.json())
 
   return {
     appConfig: {
       features: {
         darkMode: features.darkMode,
         analytics: features.analytics,
-        betaFeatures: features.beta
-      }
-    }
+        betaFeatures: features.beta,
+      },
+    },
   }
 })
 ```

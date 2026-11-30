@@ -7,10 +7,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-01-01',
 
   prepare: {
-    scripts: [
-      'todo.prepare',
-      'later.prepare',
-      'null-data.prepare',
-    ],
+    scripts: ['todo.prepare', 'later.prepare', 'null-data.prepare'],
   },
 })

@@ -36,18 +36,17 @@ import { defineNuxtPrepareHandler } from 'nuxt-prepare/config'
 export default defineNuxtPrepareHandler(async () => {
   let features = {
     analytics: false,
-    darkMode: true
+    darkMode: true,
   }
 
   try {
     features = await fetchFeatureFlags()
-  }
-  catch (error) {
+  } catch (error) {
     console.warn('Failed to fetch feature flags, using defaults:', error)
   }
 
   return {
-    data: { features }
+    data: { features },
   }
 })
 ```
@@ -57,10 +56,10 @@ export default defineNuxtPrepareHandler(async () => {
 
 Prepare scripts can return:
 
-| Key | Your app reads it with | Reach for it when |
-| --- | --- | --- |
-| `data` | `import { … } from '#nuxt-prepare'` | Values you import as typed constants – prefetched content, initial data for a Pinia store |
-| `runtimeConfig` | `useRuntimeConfig()` | Environment settings, API URLs, and credentials – public or server-only |
-| `appConfig` | `useAppConfig()` | App-wide settings – feature flags from a CMS, a tenant's theme |
+| Key             | Your app reads it with              | Reach for it when                                                                         |
+| --------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `data`          | `import { … } from '#nuxt-prepare'` | Values you import as typed constants – prefetched content, initial data for a Pinia store |
+| `runtimeConfig` | `useRuntimeConfig()`                | Environment settings, API URLs, and credentials – public or server-only                   |
+| `appConfig`     | `useAppConfig()`                    | App-wide settings – feature flags from a CMS, a tenant's theme                            |
 
 See [Prepare Data](/guide/prepare-data) and [Runtime & App Config](/guide/runtime-app-config) for each one, and [Multi-Tenant Configuration](/cookbook/multi-tenant-configuration) for all three in one script.

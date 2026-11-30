@@ -13,15 +13,15 @@ export default defineNuxtPrepareHandler(async () => {
   return {
     // Import `foo` anywhere from `#nuxt-prepare`
     data: {
-      foo: 'bar'
+      foo: 'bar',
     },
 
     // Overwrite the runtime config variable `foo`
     runtimeConfig: {
       public: {
-        foo: 'Overwritten by prepare script'
-      }
-    }
+        foo: 'Overwritten by prepare script',
+      },
+    },
   }
 })
 ```
@@ -34,7 +34,7 @@ Import `NuxtPrepareResult` from `nuxt-prepare/config`:
 
 ```ts
 function defineNuxtPrepareHandler(
-  handler: NuxtPrepareResult | (() => NuxtPrepareResult | Promise<NuxtPrepareResult>)
+  handler: NuxtPrepareResult | (() => NuxtPrepareResult | Promise<NuxtPrepareResult>),
 ): Promise<NuxtPrepareResult>
 ```
 
@@ -53,9 +53,9 @@ return {
   runtimeConfig: {
     apiSecret: 'secret-key', // Private (server-only)
     public: {
-      apiUrl: 'https://api.example.com' // Public (everywhere)
-    }
-  }
+      apiUrl: 'https://api.example.com', // Public (everywhere)
+    },
+  },
 }
 ```
 
@@ -69,9 +69,9 @@ App config to merge over the one from `app.config.ts`, taking precedence where b
 return {
   appConfig: {
     theme: {
-      primaryColor: '#86CA39'
-    }
-  }
+      primaryColor: '#86CA39',
+    },
+  },
 }
 ```
 
@@ -84,9 +84,7 @@ Build-time data importable from `#nuxt-prepare`. Values are JSON-serialized, and
 ```ts
 return {
   data: {
-    todos: [
-      { id: 1, title: 'Learn Nuxt Prepare' }
-    ]
-  }
+    todos: [{ id: 1, title: 'Learn Nuxt Prepare' }],
+  },
 }
 ```

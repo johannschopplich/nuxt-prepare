@@ -18,9 +18,7 @@ const cookbookItems: DefaultTheme.NavItemWithLink[] = [
 
 export default defineConfig({
   vite: {
-    plugins: [
-      UnoCSS(),
-    ],
+    plugins: [UnoCSS()],
   },
 
   lang: 'en-US',
@@ -28,54 +26,18 @@ export default defineConfig({
   description,
   srcExclude: ['adr/**'],
   head: [
-    [
-      'link',
-      { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
-    ],
-    [
-      'meta',
-      { name: 'author', content: 'Johann Schopplich' },
-    ],
-    [
-      'meta',
-      { property: 'og:type', content: 'website' },
-    ],
-    [
-      'meta',
-      { property: 'og:url', content: ogUrl },
-    ],
-    [
-      'meta',
-      { property: 'og:title', content: name },
-    ],
-    [
-      'meta',
-      { property: 'og:description', content: description },
-    ],
-    [
-      'meta',
-      { property: 'og:image', content: ogImage },
-    ],
-    [
-      'meta',
-      { name: 'twitter:title', content: name },
-    ],
-    [
-      'meta',
-      { name: 'twitter:description', content: description },
-    ],
-    [
-      'meta',
-      { name: 'twitter:image', content: ogImage },
-    ],
-    [
-      'meta',
-      { name: 'twitter:site', content: '@jschopplich' },
-    ],
-    [
-      'meta',
-      { name: 'twitter:card', content: 'summary_large_image' },
-    ],
+    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
+    ['meta', { name: 'author', content: 'Johann Schopplich' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: ogUrl }],
+    ['meta', { property: 'og:title', content: name }],
+    ['meta', { property: 'og:description', content: description }],
+    ['meta', { property: 'og:image', content: ogImage }],
+    ['meta', { name: 'twitter:title', content: name }],
+    ['meta', { name: 'twitter:description', content: description }],
+    ['meta', { name: 'twitter:image', content: ogImage }],
+    ['meta', { name: 'twitter:site', content: '@jschopplich' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
 
   appearance: 'dark',
@@ -96,13 +58,12 @@ export default defineConfig({
       '/api/': sidebarApi(),
     },
 
-    socialLinks: [
-      { icon: 'github', link: github },
-    ],
+    socialLinks: [{ icon: 'github', link: github }],
 
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © 2023-PRESENT Johann Schopplich.<br>Icon by <a href="https://konkon.zip">Konkon</a>',
+      copyright:
+        'Copyright © 2023-PRESENT Johann Schopplich.<br>Icon by <a href="https://konkon.zip">Konkon</a>',
     },
 
     search: {
@@ -152,7 +113,10 @@ function sidebarMain(): DefaultTheme.SidebarItem[] {
       items: cookbookItems,
     },
     { text: 'API Reference', link: '/api/' },
-    { text: 'Playground', link: 'https://github.com/johannschopplich/nuxt-prepare/tree/main/playground' },
+    {
+      text: 'Playground',
+      link: 'https://github.com/johannschopplich/nuxt-prepare/tree/main/playground',
+    },
   ]
 }
 
@@ -168,9 +132,7 @@ function sidebarApi(): DefaultTheme.SidebarItem[] {
     },
     {
       text: 'Methods',
-      items: [
-        { text: 'defineNuxtPrepareHandler', link: '/api/define-nuxt-prepare-handler' },
-      ],
+      items: [{ text: 'defineNuxtPrepareHandler', link: '/api/define-nuxt-prepare-handler' }],
     },
   ]
 }

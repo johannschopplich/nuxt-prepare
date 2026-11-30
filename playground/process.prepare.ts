@@ -12,8 +12,8 @@ export default defineNuxtPrepareHandler(() => {
   if (!result.success) {
     throw new Error(
       `Missing environment variables:\n${result.issues
-        .filter(issue => issue.path != null)
-        .map(issue => `  - ${issue.path![0].key}: ${issue.message}`)
+        .filter((issue) => issue.path != null)
+        .map((issue) => `  - ${issue.path![0].key}: ${issue.message}`)
         .join('\n')}`,
     )
   }

@@ -59,11 +59,13 @@ describe('prepare script results', () => {
   })
 
   it('writes what the script returned into the generated app config', () => {
-    const template = nuxt.options.build.templates.find(
-      ({ filename }) => filename?.endsWith('nuxt-prepare-app-config.ts'),
+    const template = nuxt.options.build.templates.find(({ filename }) =>
+      filename?.endsWith('nuxt-prepare-app-config.ts'),
     )
 
-    expect(template?.getContents?.({} as Parameters<NonNullable<NuxtTemplate['getContents']>>[0])).toContain('"fromConfig": "first.prepare",\n  "items": [\n    "first.prepare"\n  ]')
+    expect(
+      template?.getContents?.({} as Parameters<NonNullable<NuxtTemplate['getContents']>>[0]),
+    ).toContain('"fromConfig": "first.prepare",\n  "items": [\n    "first.prepare"\n  ]')
   })
 })
 

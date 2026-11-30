@@ -17,25 +17,25 @@ export default defineNuxtPrepareHandler(async () => {
       tenant: {
         id: tenant.id,
         name: tenant.name,
-        logo: tenant.logo
-      }
+        logo: tenant.logo,
+      },
     },
 
     // API configuration
     runtimeConfig: {
       tenantApiKey: tenant.apiKey, // Private
       public: {
-        tenantApiUrl: tenant.apiUrl // Public
-      }
+        tenantApiUrl: tenant.apiUrl, // Public
+      },
     },
 
     // Theme configuration
     appConfig: {
       theme: {
         primaryColor: tenant.primaryColor,
-        logo: tenant.logo
-      }
-    }
+        logo: tenant.logo,
+      },
+    },
   }
 })
 ```

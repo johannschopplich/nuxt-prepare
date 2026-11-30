@@ -36,15 +36,15 @@ export default defineNuxtPrepareHandler(async () => {
   return {
     // Import `foo` anywhere from `#nuxt-prepare`
     data: {
-      foo: 'bar'
+      foo: 'bar',
     },
 
     // Overwrite the runtime config variable `foo`
     runtimeConfig: {
       public: {
-        foo: 'Overwritten by "server.prepare" script'
-      }
-    }
+        foo: 'Overwritten by "server.prepare" script',
+      },
+    },
   }
 })
 ```

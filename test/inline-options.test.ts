@@ -20,7 +20,7 @@ describe('inline module options', () => {
     expect(nuxt.options.runtimeConfig.public.fromInline).toBe('inline.prepare')
   })
 
-  it('runs the script a layer names, from the layer\'s directory', () => {
+  it("runs the script a layer names, from the layer's directory", () => {
     expect(nuxt.options.runtimeConfig.public.fromLayerInline).toBe('layer.prepare')
   })
 })

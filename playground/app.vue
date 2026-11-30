@@ -5,17 +5,19 @@ import { todos } from '#nuxt-prepare'
 useServerHead({
   title: 'Nuxt Prepare',
   link: [
-    { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css' },
+    {
+      rel: 'stylesheet',
+      href: 'https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css',
+    },
   ],
 })
 
 const config = useRuntimeConfig().public
 
 if (import.meta.client) {
-  $fetch('/api/todos')
-    .then((res) => {
-      console.log('Fetched todos:', res)
-    })
+  $fetch('/api/todos').then((res) => {
+    console.log('Fetched todos:', res)
+  })
 }
 </script>
 

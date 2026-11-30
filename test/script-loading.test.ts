@@ -22,7 +22,9 @@ describe('script loading', () => {
   })
 
   it('adds a script to nuxt.options.watch', () => {
-    expect(nuxt.options.watch).toContain(join(import.meta.dirname, 'fixture-commonjs/commonjs.prepare.ts'))
+    expect(nuxt.options.watch).toContain(
+      join(import.meta.dirname, 'fixture-commonjs/commonjs.prepare.ts'),
+    )
   })
 
   it('includes a script in tsconfig.node.json', async () => {
@@ -32,27 +34,35 @@ describe('script loading', () => {
     })
     await writeTypes(prepareNuxt)
     await prepareNuxt.close()
-    const nodeTsConfig = JSON.parse(await readFile(join(prepareNuxt.options.typesDir, 'tsconfig.node.json'), 'utf8'))
+    const nodeTsConfig = JSON.parse(
+      await readFile(join(prepareNuxt.options.typesDir, 'tsconfig.node.json'), 'utf8'),
+    )
 
     expect(nodeTsConfig.include).toContain('../commonjs.prepare.ts')
   }, 120_000)
 
   it('fails the build for a function as the default export', async () => {
-    await expect(loadNuxt({
-      cwd: join(import.meta.dirname, 'fixture-invalid-export'),
-    })).rejects.toThrow('Prepare script `function.prepare` must export a result object')
+    await expect(
+      loadNuxt({
+        cwd: join(import.meta.dirname, 'fixture-invalid-export'),
+      }),
+    ).rejects.toThrow('Prepare script `function.prepare` must export a result object')
   }, 120_000)
 
   it('fails the build for a listed script that does not exist', async () => {
-    await expect(loadNuxt({
-      cwd: join(import.meta.dirname, 'fixture-missing'),
-    })).rejects.toThrow('Prepare script `missing.prepare{.js,.mjs,.ts}` not found')
+    await expect(
+      loadNuxt({
+        cwd: join(import.meta.dirname, 'fixture-missing'),
+      }),
+    ).rejects.toThrow('Prepare script `missing.prepare{.js,.mjs,.ts}` not found')
   }, 120_000)
 
   it('fails the build with the error a script throws', async () => {
-    await expect(loadNuxt({
-      cwd: join(import.meta.dirname, 'fixture-throw'),
-    })).rejects.toThrow('Missing environment variables: NUXT_PUBLIC_FOO')
+    await expect(
+      loadNuxt({
+        cwd: join(import.meta.dirname, 'fixture-throw'),
+      }),
+    ).rejects.toThrow('Missing environment variables: NUXT_PUBLIC_FOO')
   }, 120_000)
 
   it('evaluates a script afresh on a second loadNuxt', async () => {

@@ -18,9 +18,9 @@ import { defineNuxtPrepareHandler } from 'nuxt-prepare/config'
 
 export default defineNuxtPrepareHandler(async () => ({
   runtimeConfig: {
-    public: { apiUrl: await resolveApiUrl() }
+    public: { apiUrl: await resolveApiUrl() },
   },
-  data: { buildRegion: 'eu-central-1' }
+  data: { buildRegion: 'eu-central-1' },
 }))
 ```
 

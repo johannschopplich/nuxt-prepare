@@ -8,9 +8,6 @@ export default defineNuxtConfig({
 
   prepare: {
     parallel: true,
-    scripts: [
-      'slow.prepare',
-      'fast.prepare',
-    ],
+    scripts: ['slow.prepare', 'fast.prepare'],
   },
 })

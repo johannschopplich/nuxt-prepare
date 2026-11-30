@@ -8,8 +8,8 @@ export default defineNuxtConfig({
   modules: ['nuxt-prepare'],
 
   prepare: {
-    scripts: ['server.prepare']
-  }
+    scripts: ['server.prepare'],
+  },
 })
 ```
 :::
@@ -26,10 +26,10 @@ export default defineNuxtConfig({
     [
       NuxtPrepare,
       {
-        scripts: ['users.prepare']
-      }
-    ]
-  ]
+        scripts: ['users.prepare'],
+      },
+    ],
+  ],
 })
 ```
 
@@ -46,11 +46,8 @@ Pass a single name, a list of names, or an object per script to set [`runOnNuxtP
 ```ts
 export default defineNuxtConfig({
   prepare: {
-    scripts: [
-      'users.prepare',
-      { file: 'products.prepare', runOnNuxtPrepare: false }
-    ]
-  }
+    scripts: ['users.prepare', { file: 'products.prepare', runOnNuxtPrepare: false }],
+  },
 })
 ```
 

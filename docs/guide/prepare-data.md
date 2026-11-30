@@ -16,8 +16,8 @@ export default defineNuxtPrepareHandler(async () => {
 
   return {
     data: {
-      todoItem
-    }
+      todoItem,
+    },
   }
 })
 ```
@@ -34,10 +34,10 @@ Data from all prepare scripts is merged – [a later script wins](/guide/prepare
 type _DeepReadonly<T> = T extends object ? { readonly [K in keyof T]: _DeepReadonly<T[K]> } : T
 
 export declare const todoItem: _DeepReadonly<{
-  "userId": 1,
-  "id": 1,
-  "title": "delectus aut autem",
-  "completed": false
+  userId: 1
+  id: 1
+  title: 'delectus aut autem'
+  completed: false
 }>
 export type TodoItem = typeof todoItem
 ```
