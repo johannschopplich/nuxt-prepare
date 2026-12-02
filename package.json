@@ -58,7 +58,7 @@
     "test:types": "tsc --noEmit"
   },
   "dependencies": {
-    "@nuxt/kit": "^4.6.4",
+    "@nuxt/kit": "^4.7.1",
     "defu": "^6.1.7",
     "jiti": "^2.7.0",
     "pathe": "^2.0.3",
@@ -67,11 +67,11 @@
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@nuxt/module-builder": "^1.0.4",
-    "@nuxt/schema": "^4.6.4",
+    "@nuxt/schema": "^4.7.1",
     "@types/node": "^26.6.6",
     "bumpp": "^12.3.0",
     "eslint": "^10.14.0",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "oxfmt": "^0.80.0",
     "typescript": "^6.0.3",
     "unbuild": "^3.6.1",
